@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Convex energies and EVI flows in Hellinger-Kantorovich geometry"
+  description: >-
+    The Hellinger-Kantorovich distance compares finite measures by combining optimal transport with creation and
+    annihilation of mass. On probability measures it induces a spherical distance. This project studies internal energies
+    on closed domains of Euclidean space and their gradient flows for both distances. For the spherical distance it proves
+    a necessary condition for geodesic semiconvexity, classifies the negative powers on large compact convex domains, and
+    gives a class of semiconvex energies in every dimension, built from complete Bernstein functions, with the sharp
+    constant. On closed convex domains, bounded or unbounded, it proves existence, uniqueness and contraction of the flows,
+    in the sense of evolution variational inequalities, for energies that satisfy the convexity criterion of Liero, Mielke
+    and Savare; the spherical flow also requires a bounded derivative. For sums of powers with exponents above one, which
+    are not semiconvex for the spherical distance, it constructs a flow from every probability measure that satisfies such
+    an inequality on each energy sublevel. For compact domains the first two flows were known.
+  authors: ["Vaios Laschos"]
+  license: "CC0-1.0"
+  responsible_maintainers: ["Vaios Laschos"]
+classification:
+  arxiv: ["math.AP", "math.MG"]
+  msc2020: ["49Q22", "35K57", "49J40", "53C23", "68V20"]
+sources:
+  - title: "Convex energies and EVI flows in Hellinger-Kantorovich geometry"
+    authors: ["Vaios Laschos"]
+    id: "arXiv:2611.40057v1"
+    type: paper
+    location: "Theorems 3.13, 3.16, 4.11, 6.1, 7.1 and 8.7, and Corollary 8.13; Appendix A describes the formalization"
+    relationship: formalizes
+    author_endorsement: participated
+  - title: "Evolutionary variational inequalities on the Hellinger-Kantorovich and spherical Hellinger-Kantorovich spaces"
+    authors: ["Vaios Laschos", "Alexander Mielke"]
+    id: "arXiv:2207.09815v3"
+    type: paper
+    location: "Communications in Partial Differential Equations 51 (2026), 193-235; the main theorem on compact convex domains, and Proposition A.1"
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Proves the case of compact convex domains of EVIFlows.hk_flow and EVIFlows.shk_flow, which is therefore known. The Lean
+      theorems extend it to unbounded domains. The compact case is proved again, with corrections to four steps that Section
+      5 of the paper listed first describes. Proposition A.1 gives the convexity of the negative powers in the cases listed
+      in EVIFlows.rigidity. That direction was known. The other direction, that there are no further cases on large domains,
+      is from the paper listed first. The endorsement field refers to Vaios Laschos, an author of both papers.
+  - title: "Fine properties of geodesics and geodesic lambda-convexity for the Hellinger-Kantorovich distance"
+    authors: ["Matthias Liero", "Alexander Mielke", "Giuseppe Savaré"]
+    id: "arXiv:2208.14299"
+    type: paper
+    location: "Archive for Rational Mechanics and Analysis 247 (2023), 112; Theorems 7.2 and 7.5"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Characterizes the internal energies that are geodesically convex for the Hellinger-Kantorovich distance. The criterion
+      is the definition EVIFlows.LMSCondition and a hypothesis of EVIFlows.hk_flow and EVIFlows.shk_flow. The library proves
+      that it implies convexity. The first part of EVIFlows.bernstein_convex applies it to a new class of energies.
+  - title: "Gradient flows and evolution variational inequalities in metric spaces. I: Structural properties"
+    authors: ["Matteo Muratori", "Giuseppe Savaré"]
+    id: "arXiv:1810.03939"
+    type: paper
+    location: "Journal of Functional Analysis 278 (2020), 108347; Theorems 3.3 and 3.5"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      The general theory of evolution variational inequalities. Uniqueness and contraction in EVIFlows.IsFlow are known
+      consequences of the inequality and are proved again in the library.
+  - title: "Optimal entropy-transport problems and a new Hellinger-Kantorovich distance between positive measures"
+    authors: ["Matthias Liero", "Alexander Mielke", "Giuseppe Savaré"]
+    id: "https://doi.org/10.1007/s00222-017-0759-8"
+    type: paper
+    location: "Inventiones mathematicae 211 (2018), 969-1117"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the distance and its formulation on the cone, which Challenge.lean uses as the definition."
+  - title: "Geometric properties of cones with applications on the Hellinger-Kantorovich space, and a new distance on the space of probability measures"
+    authors: ["Vaios Laschos", "Alexander Mielke"]
+    id: "https://doi.org/10.1016/j.jfa.2018.12.013"
+    type: paper
+    location: "Journal of Functional Analysis 276 (2019), 3529-3576"
+    relationship: background
+    author_endorsement: participated
+    note: "Introduces the spherical distance on probability measures."
+  - title: "Evolution of Gaussians in the Hellinger-Kantorovich-Boltzmann gradient flow"
+    authors: ["Matthias Liero", "Alexander Mielke", "Oliver Tse", "Jia-Jie Zhu"]
+    id: "arXiv:2504.20400"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies semiconvexity on sublevels in a finite-dimensional setting and announces a theory of evolution variational
+      inequalities on sublevels for the spherical Hellinger distance, by Mielke, Savaré and Tse. We have not seen that work
+      and cannot say how it relates to EVIFlows.powers_flow.
+  - title: "Gradient-flow characterizations of one-dimensional quasistatic viscoelasticity with Bhattacharya-like viscosity"
+    authors: ["Alexander Mielke", "Billy Sumners"]
+    id: "arXiv:2605.10463"
+    type: paper
+    location: "Section 5.3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Defines solutions of evolution variational inequalities on energy sublevels, the notion used in EVIFlows.powers_flow, and constructs them for a model without transport."
+status:
+  scope: >-
+    Every statement in Challenge.lean is proved. The statements select main results of the paper. Not included, although the
+    library proves them: the convergence of the flows on bounded domains to the flow on the unbounded domain, the convergence
+    of the minimizing movement scheme, and the integrability of the density at positive times in Corollary 8.13.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["Claude", "Codex", "Gemini", "Claude Opus 5.6"]
+      framework: "Claude Code, Codex and Antigravity"
+      tool_setup: "Agents with a shell, Lean, Lake and Mathlib, coordinating through a shared text file."
+      cost:
+        wall_time: "About three weeks for the formalization"
+        spend_usd: "not tracked"
+        hardware: "Hosted models. Lean ran on Linux servers."
+      prompting_notes: "n/a"
+  notes: >-
+    The proofs and the Lean code were produced by three AI assistants, Claude, Codex and Gemini, working under the direction
+    of the author and checking one another. The model versions were not recorded. The author chose the questions, decided what
+    goes into the paper, and read the proofs. Claude Opus 5.6 wrote Challenge.lean and the proofs in Solution.lean that
+    connect it to the library.
+fidelity:
+  divergences: >-
+    The paper defines the Hellinger-Kantorovich distance by the logarithmic entropy-transport problem; the statements use plans
+    on the cone, and the library proves that the two agree. EVIFlows.necessary_condition and EVIFlows.bernstein_sharp hold on
+    every closed domain with nonempty interior in positive dimension, while the theorems of the paper assume a convex domain
+    of diameter larger than pi/2; Appendix A of the paper mentions the more general form of the first. The parameter beta of
+    Theorem 4.11 is nonnegative in the paper and arbitrary here. The formulas for the derivative of the energy density in
+    Theorem 4.11 are not part of the statements. The constant of EVIFlows.shk_flow is that of Theorem 7.1.
+review:
+  status: agent-reviewed
+  reviewers: ["none"]
+  notes: >-
+    AI agents compared the formal statements with the paper. The author states in the paper that he has read the proofs. No
+    independent human expert has reviewed the formalization.
+alignment:
+  namespace: "EVIFlows"
+  statements:
+    - {source: "arXiv:2611.40057v1, Theorem 3.13", lean: "EVIFlows.necessary_condition", module: "Solution", status: "proved", note: "On every closed domain with nonempty interior, without a condition on the diameter."}
+    - {source: "arXiv:2611.40057v1, Theorem 3.16", lean: "EVIFlows.rigidity", module: "Solution", status: "proved"}
+    - {source: "arXiv:2611.40057v1, Theorem 4.11, the constants for both distances", lean: "EVIFlows.bernstein_convex", module: "Solution", status: "proved"}
+    - {source: "arXiv:2611.40057v1, Theorem 4.11, sharpness on the sphere", lean: "EVIFlows.bernstein_sharp", module: "Solution", status: "proved"}
+    - {source: "arXiv:2611.40057v1, Theorem 6.1, existence, uniqueness and contraction", lean: "EVIFlows.hk_flow", module: "Solution", status: "proved"}
+    - {source: "arXiv:2611.40057v1, Theorem 7.1, existence and uniqueness", lean: "EVIFlows.shk_flow", module: "Solution", status: "proved"}
+    - {source: "arXiv:2611.40057v1, Theorem 8.7 (i) and (iii), and Corollary 8.13", lean: "EVIFlows.powers_flow", module: "Solution", status: "proved", note: "One semigroup on all probability measures. The statement includes the inequality from time zero for initial measures of finite energy, and uniqueness of the curves that satisfy it."}
+acknowledgements: "Mathlib."

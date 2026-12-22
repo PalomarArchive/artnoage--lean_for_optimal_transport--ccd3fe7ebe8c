@@ -1,11 +1,1 @@
 .lake/
-__pycache__/
-*.pyc
-*.aux
-*.log
-*.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.bbl
-*.blg

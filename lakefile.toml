@@ -1,26 +1,21 @@
-name = "lean_for_optimal_transport"
-version = "0.1.0"
-defaultTargets = ["EVIPaper"]
+name = "convex_energies_evi_flows"
+defaultTargets = ["EVIPaper", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
 
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.35.0"
 
 [[lean_lib]]
 name = "EVIPaper"
 
 [[lean_lib]]
-name = "GradientFlows"
+name = "Challenge"
+roots = ["Challenge"]
 
 [[lean_lib]]
-name = "CurvatureSign"
-
-[[lean_lib]]
-name = "MetricFlows"
-
-[[lean_lib]]
-name = "MetricGeometry"
+name = "Solution"
+roots = ["Solution"]

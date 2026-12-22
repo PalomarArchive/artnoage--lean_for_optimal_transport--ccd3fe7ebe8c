@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EVIFlows.necessary_condition",
+    "EVIFlows.rigidity",
+    "EVIFlows.bernstein_convex",
+    "EVIFlows.bernstein_sharp",
+    "EVIFlows.hk_flow",
+    "EVIFlows.shk_flow",
+    "EVIFlows.powers_flow"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
