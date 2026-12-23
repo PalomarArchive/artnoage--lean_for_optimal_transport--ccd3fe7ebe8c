@@ -5,14 +5,16 @@ project:
   description: >-
     The Hellinger-Kantorovich distance compares finite measures by combining optimal transport with creation and
     annihilation of mass. On probability measures it induces a spherical distance. This project studies internal energies
-    on closed domains of Euclidean space and their gradient flows for both distances. For the spherical distance it proves
-    a necessary condition for geodesic semiconvexity, classifies the negative powers on large compact convex domains, and
-    gives a class of semiconvex energies in every dimension, built from complete Bernstein functions, with the sharp
-    constant. On closed convex domains, bounded or unbounded, it proves existence, uniqueness and contraction of the flows,
-    in the sense of evolution variational inequalities, for energies that satisfy the convexity criterion of Liero, Mielke
-    and Savare; the spherical flow also requires a bounded derivative. For sums of powers with exponents above one, which
-    are not semiconvex for the spherical distance, it constructs a flow from every probability measure that satisfies such
-    an inequality on each energy sublevel. For compact domains the first two flows were known.
+    on closed domains with nonempty interior in Euclidean space and their gradient flows for both distances. The energy
+    densities are convex, continuous at zero and zero at zero. For the spherical distance it proves, in positive dimension, a
+    necessary condition for geodesic semiconvexity. It classifies the energies with density -c^q, 0 < q < 1, on compact convex domains with nonempty interior and diameter larger than pi/2. It gives a
+    class of semiconvex energies in every positive dimension, built from complete Bernstein functions, with the sharp constant
+    for the spherical distance. On closed convex domains with nonempty interior, bounded or unbounded, it proves existence,
+    uniqueness and contraction of the flows, in the sense of evolution variational inequalities, for energy densities that
+    have a finite derivative at zero and satisfy the convexity criterion of Liero, Mielke and Savare; the spherical flow also
+    requires a bounded derivative. Sums of powers with positive coefficients and exponents above one are not semiconvex for the
+    spherical distance in positive dimension, by the necessary condition. For them, on the same domains, it constructs
+    a flow from every probability measure that satisfies such an inequality on each energy sublevel. For compact domains the first two flows were known.
   authors: ["Vaios Laschos"]
   license: "CC0-1.0"
   responsible_maintainers: ["Vaios Laschos"]
@@ -38,7 +40,8 @@ sources:
       Proves the case of compact convex domains of EVIFlows.hk_flow and EVIFlows.shk_flow, which is therefore known. The Lean
       theorems extend it to unbounded domains. The compact case is proved again, with corrections to four steps that Section
       5 of the paper listed first describes. Proposition A.1 gives the convexity of the negative powers in the cases listed
-      in EVIFlows.rigidity. That direction was known. The other direction, that there are no further cases on large domains,
+      in EVIFlows.rigidity. That direction was known. The other direction, that there are no further cases on compact convex
+      domains with nonempty interior and diameter larger than pi/2,
       is from the paper listed first. The endorsement field refers to Vaios Laschos, an author of both papers.
   - title: "Fine properties of geodesics and geodesic lambda-convexity for the Hellinger-Kantorovich distance"
     authors: ["Matthias Liero", "Alexander Mielke", "Giuseppe Savaré"]
@@ -50,7 +53,7 @@ sources:
     note: >-
       Characterizes the internal energies that are geodesically convex for the Hellinger-Kantorovich distance. The criterion
       is the definition EVIFlows.LMSCondition and a hypothesis of EVIFlows.hk_flow and EVIFlows.shk_flow. The library proves
-      that it implies convexity. The first part of EVIFlows.bernstein_convex applies it to a new class of energies.
+      that it implies convexity. The part of EVIFlows.bernstein_convex on the Hellinger-Kantorovich distance applies it to a new class of energies.
   - title: "Gradient flows and evolution variational inequalities in metric spaces. I: Structural properties"
     authors: ["Matteo Muratori", "Giuseppe Savaré"]
     id: "arXiv:1810.03939"
@@ -98,8 +101,9 @@ sources:
 status:
   scope: >-
     Every statement in Challenge.lean is proved. The statements select main results of the paper. Not included, although the
-    library proves them: the convergence of the flows on bounded domains to the flow on the unbounded domain, the convergence
-    of the minimizing movement scheme, and the integrability of the density at positive times in Corollary 8.13.
+    library proves them: the convergence of the flows on bounded domains to the flow on the unbounded domain, and the convergence
+    of the minimizing movement scheme. The integrability of the density at positive times in Corollary 8.13 is not stated
+    separately; it follows from the finite energy in EVIFlows.powers_flow.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -122,7 +126,8 @@ automation:
 fidelity:
   divergences: >-
     The paper defines the Hellinger-Kantorovich distance by the logarithmic entropy-transport problem; the statements use plans
-    on the cone, and the library proves that the two agree. EVIFlows.necessary_condition and EVIFlows.bernstein_sharp hold on
+    on the cone, and the library proves that the two agree. As in the paper, the domains have nonempty interior in the ambient
+    Euclidean space; only EVIFlows.bernstein_convex does not need this. EVIFlows.necessary_condition and EVIFlows.bernstein_sharp hold on
     every closed domain with nonempty interior in positive dimension, while the theorems of the paper assume a convex domain
     of diameter larger than pi/2; Appendix A of the paper mentions the more general form of the first. The parameter beta of
     Theorem 4.11 is nonnegative in the paper and arbitrary here. The formulas for the derivative of the energy density in
@@ -135,11 +140,11 @@ review:
 alignment:
   namespace: "EVIFlows"
   statements:
-    - {source: "arXiv:2611.40057v1, Theorem 3.13", lean: "EVIFlows.necessary_condition", module: "Solution", status: "proved", note: "On every closed domain with nonempty interior, without a condition on the diameter."}
-    - {source: "arXiv:2611.40057v1, Theorem 3.16", lean: "EVIFlows.rigidity", module: "Solution", status: "proved"}
+    - {source: "arXiv:2611.40057v1, Theorem 3.13", lean: "EVIFlows.necessary_condition", module: "Solution", status: "proved", note: "On every closed domain with nonempty interior in positive dimension, without convexity or a condition on the diameter."}
+    - {source: "arXiv:2611.40057v1, Theorem 3.16", lean: "EVIFlows.rigidity", module: "Solution", status: "proved", note: "The domain is compact and convex with nonempty interior and diameter larger than pi/2."}
     - {source: "arXiv:2611.40057v1, Theorem 4.11, the constants for both distances", lean: "EVIFlows.bernstein_convex", module: "Solution", status: "proved"}
-    - {source: "arXiv:2611.40057v1, Theorem 4.11, sharpness on the sphere", lean: "EVIFlows.bernstein_sharp", module: "Solution", status: "proved"}
+    - {source: "arXiv:2611.40057v1, Theorem 4.11, sharpness on the sphere", lean: "EVIFlows.bernstein_sharp", module: "Solution", status: "proved", note: "On every closed domain with nonempty interior in positive dimension."}
     - {source: "arXiv:2611.40057v1, Theorem 6.1, existence, uniqueness and contraction", lean: "EVIFlows.hk_flow", module: "Solution", status: "proved"}
-    - {source: "arXiv:2611.40057v1, Theorem 7.1, existence and uniqueness", lean: "EVIFlows.shk_flow", module: "Solution", status: "proved"}
+    - {source: "arXiv:2611.40057v1, Theorem 7.1, existence and uniqueness", lean: "EVIFlows.shk_flow", module: "Solution", status: "proved", note: "The Lean statement also gives the contraction, which follows from the inequality."}
     - {source: "arXiv:2611.40057v1, Theorem 8.7 (i) and (iii), and Corollary 8.13", lean: "EVIFlows.powers_flow", module: "Solution", status: "proved", note: "One semigroup on all probability measures. The statement includes the inequality from time zero for initial measures of finite energy, and uniqueness of the curves that satisfy it."}
 acknowledgements: "Mathlib."

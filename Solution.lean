@@ -111,8 +111,8 @@ structure IsSolution (φ : M → EReal) (lam : ℝ) (u : ℝ → M) (x : M) : Pr
   evi : ∀ w : M, φ w < ⊤ → ∀ s t : ℝ, 0 < s → s < t → EVI D φ lam u w s t
   start : Tendsto (fun t ↦ D (u t) x) (𝓝[>] 0) (𝓝 0)
 
-/-- `S` is the `EVI_λ` flow of `φ` from every initial point: a semigroup of solutions, each of them the only solution with its
-initial point, with the contraction estimate. -/
+/-- `S` is the `EVI_λ` flow of `φ` from every initial point: a semigroup of solutions, each of them at positive times the only
+solution with its initial point, with the contraction estimate. -/
 structure IsFlow (φ : M → EReal) (lam : ℝ) (S : ℝ → M → M) : Prop where
   zero : ∀ x, S 0 x = x
   semigroup : ∀ s t : ℝ, 0 ≤ s → 0 ≤ t → ∀ x, S (s + t) x = S s (S t x)
@@ -185,9 +185,9 @@ end Bridge
 
 variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
-/-- **Theorem 3.13.** Let `E'(0⁺)` be finite. If the energy is weakly `λ`-convex for `SHK`, then `E'` is bounded and
-`λ ≤ 2 (E'(0⁺) - E'(∞))`. For `λ = 0` the energy density is linear. The paper's theorem assumes that `Ω` is convex and has diameter larger than
-`π/2`. As its Appendix A says, the Lean proof needs neither. -/
+/-- **Theorem 3.13.** Let `d ≥ 1`, let `Ω ⊆ ℝ^d` be closed with nonempty interior, and let `E` be an energy density with finite `E'(0⁺)`.
+If the energy is weakly `λ`-convex for `SHK`, then `E'` is bounded and `λ ≤ 2 (E'(0⁺) - E'(∞))`. For `λ = 0` the density `E` is linear on `[0,∞)`.
+The paper's theorem also assumes that `Ω` is convex and has diameter larger than `π/2`. As its Appendix A says, the Lean proof needs neither. -/
 theorem necessary_condition (hd : 0 < d) (hΩ : IsClosed Ω) (hint : (interior Ω).Nonempty) {E : ℝ → ℝ} (hE : IsDensity E)
     (h0 : slopeZero E ≠ ⊥) {lam : ℝ} (h : WeaklyConvex shkDistance (sphereEnergy (Ω := Ω) E) lam) :
     slopeInf E ≠ ⊤ ∧ lam ≤ 2 * ((slopeZero E).toReal - (slopeInf E).toReal) ∧
@@ -198,8 +198,8 @@ theorem necessary_condition (hd : 0 < d) (hΩ : IsClosed Ω) (hint : (interior �
     (by rw [finrank_euclideanSpace, Fintype.card_fin]; exact hd) (isEnergyDensity hE) h0 lam (weakly_iff.1 h)
   exact ⟨key.1.ne, key.2.1, key.2.2.2⟩
 
-/-- **Theorem 3.16.** On a compact convex domain of diameter larger than `π/2` and for `0 < q < 1`, these are equivalent: `-∫ ρ^q`
-is weakly `λ`-convex for `SHK` for some `λ`; it is strongly `0`-convex; `d = 1` and `1/3 ≤ q ≤ 1/2`, or `d = 2` and `q = 1/2`. -/
+/-- **Theorem 3.16.** Let `Ω ⊆ ℝ^d` be compact and convex with nonempty interior and diameter larger than `π/2`, and `0 < q < 1`. Equivalent are:
+`-∫ ρ^q` is weakly `λ`-convex for `SHK` for some `λ`; it is strongly `0`-convex; `d = 1` and `1/3 ≤ q ≤ 1/2`, or `d = 2` and `q = 1/2`. -/
 theorem rigidity (hΩ : IsCompact Ω) (hconv : Convex ℝ Ω) (hint : (interior Ω).Nonempty)
     (hdiam : Real.pi / 2 < Metric.diam Ω) {q : ℝ} (hq : 0 < q) (hq' : q < 1) :
     List.TFAE [∃ lam : ℝ, WeaklyConvex shkDistance (sphereEnergy (Ω := Ω) fun c ↦ -c ^ q) lam,
@@ -220,7 +220,8 @@ theorem rigidity (hΩ : IsCompact Ω) (hconv : Convex ℝ Ω) (hint : (interior 
   simp only [Sec4.QRange, finrank_euclideanSpace, Fintype.card_fin] at key
   exact key
 
-/-- The energy density `E(c) = -c^((d-1)/d) f(c^(1/d))` of the complete Bernstein function `f(s) = β s + ∫ b s / (b + s) dm(b)`. -/
+/-- The energy density `E(c) = -c^((d-1)/d) f(c^(1/d))` of the function `f(s) = β s + ∫ b s / (b + s) dm(b)`. If `β ≥ 0` and `m` is a finite
+measure on `(0,∞)`, then `f` is a complete Bernstein function. -/
 noncomputable def bernsteinDensity (d : ℕ) (β : ℝ) (m : Measure ℝ) (c : ℝ) : ℝ :=
   -c ^ (((d : ℝ) - 1) / d) * (β * c ^ (1 / (d : ℝ)) + ∫ b, b * c ^ (1 / (d : ℝ)) / (b + c ^ (1 / (d : ℝ))) ∂m)
 
@@ -229,9 +230,9 @@ theorem bernsteinDensity_eq {d : ℕ} (hd : 0 < d) {m : Measure ℝ} [IsFiniteMe
     (hc : 0 ≤ c) : bernsteinDensity d β m c = Sec4.bernstein d β m c :=
   (Sec4.bernstein_eq_profile hd.ne' hm β hc).symm
 
-/-- **Theorem 4.11, convexity.** Let `m` be a finite measure on `(0,∞)`. On every closed domain the energy is strongly convex with the
-constant `-2 (β + m(0,∞))` for `HK` and with the constant `-2 m(0,∞)` for `SHK`. The function `f` is a complete Bernstein function
-if `β ≥ 0`. The proof does not use the sign of `β`. -/
+/-- **Theorem 4.11, convexity.** Let `d ≥ 1`, let `m` be a finite measure on `(0,∞)`, and let `β` be any real number. The function above is an
+energy density. On every closed domain its energy is strongly convex with the constant `-2 (β + m(0,∞))` for `HK` and with the constant
+`-2 m(0,∞)` for `SHK`. -/
 theorem bernstein_convex (hd : 0 < d) (hΩ : IsClosed Ω) (m : Measure ℝ) [IsFiniteMeasure m] (hm : ∀ᵐ b ∂m, 0 < b)
     (β : ℝ) :
     IsDensity (bernsteinDensity d β m) ∧
@@ -251,8 +252,8 @@ theorem bernstein_convex (hd : 0 < d) (hΩ : IsClosed Ω) (m : Measure ℝ) [IsF
       funext fun ν ↦ energy_congr he ν.toHKMeasure]
     exact strongly_iff.2 key.2
 
-/-- **Theorem 4.11, sharpness.** No larger constant is possible for `SHK`, even along one geodesic for each pair of points. The paper
-states this for domains of diameter larger than `π/2`. Here it follows from `necessary_condition` for every closed domain. -/
+/-- **Theorem 4.11, sharpness.** Let `d ≥ 1`, and let `Ω` be closed with nonempty interior. If the energy above is weakly `λ`-convex for `SHK`,
+then `λ ≤ -2 m(0,∞)`. The paper states this for convex domains of diameter larger than `π/2`. `necessary_condition` needs neither. -/
 theorem bernstein_sharp (hd : 0 < d) (hΩ : IsClosed Ω) (hint : (interior Ω).Nonempty) (m : Measure ℝ) [IsFiniteMeasure m]
     (hm : ∀ᵐ b ∂m, 0 < b) (β : ℝ) {lam : ℝ}
     (h : WeaklyConvex shkDistance (sphereEnergy (Ω := Ω) (bernsteinDensity d β m)) lam) :
@@ -268,8 +269,8 @@ theorem bernstein_sharp (hd : 0 < d) (hΩ : IsClosed Ω) (hint : (interior Ω).N
   linarith
 
 /-- **Theorem 6.1, existence, uniqueness and contraction.** Let `Ω` be closed and convex with nonempty interior, possibly unbounded.
-If `E'(0⁺)` is finite and `E` satisfies the criterion with the constant `λ`, the energy has an `EVI_λ` flow for `HK` on all finite
-measures. -/
+If the energy density `E` has a finite `E'(0⁺)` and satisfies the criterion with the constant `λ`, the energy has an `EVI_λ` flow for `HK` on all
+finite measures. -/
 theorem hk_flow (hΩ : IsClosed Ω) (hconv : Convex ℝ Ω) (hint : (interior Ω).Nonempty) {E : ℝ → ℝ} (hE : IsDensity E)
     (h0 : slopeZero E ≠ ⊥) {lam : ℝ} (hLMS : LMSCondition d lam E) :
     ∃ S : ℝ → HKMeasure Ω → HKMeasure Ω, IsFlow hkDistance (energy E) lam S := by
@@ -280,7 +281,8 @@ theorem hk_flow (hΩ : IsClosed Ω) (hconv : Convex ℝ Ω) (hint : (interior Ω
     (lam := lam) (by rw [finrank_euclideanSpace, Fintype.card_fin]; exact hLMS)
   exact ⟨S, isFlow_of hS hu hc⟩
 
-/-- **Theorem 7.1, existence, uniqueness and contraction.** If moreover `E'` is bounded, the energy has an `EVI` flow for `SHK` on all
+/-- **Theorem 7.1, existence and uniqueness, with the contraction that follows from the `EVI`.** Let `Ω` be as in Theorem 6.1. If the energy
+density `E` has a bounded derivative and satisfies the criterion with the constant `Λ`, the energy has an `EVI` flow for `SHK` on all
 probability measures, with the constant `Λ - 2 E'(∞)`. -/
 theorem shk_flow (hΩ : IsClosed Ω) (hconv : Convex ℝ Ω) (hint : (interior Ω).Nonempty) {E : ℝ → ℝ} (hE : IsDensity E)
     (h0 : slopeZero E ≠ ⊥) (hinf : slopeInf E ≠ ⊤) {Lam : ℝ} (hLMS : LMSCondition d Lam E) :
@@ -294,13 +296,13 @@ theorem shk_flow (hΩ : IsClosed Ω) (hconv : Convex ℝ Ω) (hint : (interior �
     (Λ := Lam) (by rw [finrank_euclideanSpace, Fintype.card_fin]; exact hLMS)
   exact ⟨S, isFlow_of hS hu hc⟩
 
-/-- **Theorem 8.7 and Corollary 8.13.** Let `E(c) = ∑ αᵢ c^(pᵢ)` with `αᵢ > 0` and `pᵢ > 1`, let `P` be the largest exponent and
-`A = P 2^(P+1)`. There is a semigroup `S` on all probability measures over `Ω`, bounded or unbounded, such that
+/-- **Theorem 8.7 and Corollary 8.13.** Let `E(c) = ∑ αᵢ c^(pᵢ)` with `αᵢ > 0` and `pᵢ > 1`, let `P` be the largest exponent and `A = P 2^(P+1)`.
+Let `Ω` be closed and convex with nonempty interior in `ℝ^d`, bounded or not. There is a semigroup `S` on all probability measures over `Ω` with:
 * `S t` is continuous for each `t`, and so is each trajectory in time;
-* the energy never increases along a trajectory, and it is finite at every positive time, with a bound by the energy of any `w` with
-  `SHK(ν,w)² < 1/A`;
+* the energy never increases along a trajectory, and it is finite at every positive time: `φ(S t ν) ≤ 3 φ(w) + SHK(ν,w)²/t` for
+  every `t > 0` and every `w` of finite energy with `SHK(ν,w)² < 1/A`;
 * once the energy is at most `c`, the trajectory satisfies the EVI with the constant `-A c` for all observers of energy at most `c`;
-* a continuous curve from a measure of finite energy that satisfies these inequalities on one level is a trajectory of `S`. -/
+* a continuous curve whose energy is at most `c` at all times and that satisfies these inequalities for this `c` is a trajectory of `S`. -/
 theorem powers_flow {ι : Type*} [Fintype ι] [Nonempty ι] (hΩ : IsClosed Ω) (hconv : Convex ℝ Ω) (hint : (interior Ω).Nonempty)
     {α p : ι → ℝ} (hα : ∀ i, 0 < α i) (hp : ∀ i, 1 < p i) :
     let P := Finset.univ.sup' Finset.univ_nonempty p
