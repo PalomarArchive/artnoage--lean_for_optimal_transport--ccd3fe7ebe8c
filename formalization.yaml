@@ -129,7 +129,6 @@ fidelity:
     Theorem 4.11 are not part of the statements. The constant of EVIFlows.shk_flow is that of Theorem 7.1.
 review:
   status: agent-reviewed
-  reviewers: ["none"]
   notes: >-
     AI agents compared the formal statements with the paper. The author states in the paper that he has read the proofs. No
     independent human expert has reviewed the formalization.
